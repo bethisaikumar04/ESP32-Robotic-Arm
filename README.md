@@ -160,3 +160,34 @@ Developed as a Robotics and Automation engineering project.
 - ESP32 GND and SMPS negative (−V) must share a common ground through the PCA9685 GND connection.
 
 **Safety:** AC input wiring must be properly insulated and enclosed. Disconnect mains power before making connections.
+
+## 🎮 Operating Modes
+
+### 1. App Mode
+- Control all six servo motors through the Flutter mobile application.
+- Adjust joint angles using app sliders.
+- Send commands wirelessly through ESP32 Wi-Fi.
+
+### 2. Manual Mode
+- Five physical potentiometers control the first five servo motors.
+- The gripper remains controllable through the Flutter application.
+- Potentiometer filtering reduces unwanted movements.
+
+### 3. Home Mode
+- Returns all six servos to predefined home angles.
+
+### 4. Position Memory & Playback
+- Save up to 20 different robotic arm poses.
+- Replay saved poses sequentially.
+- Stop playback when required.
+
+## 📐 Servo Angle Limits
+
+| Joint | Angle Range |
+|---|---:|
+| Base | 0°–120° |
+| Shoulder | 0°–120° |
+| Elbow | 0°–120° |
+| Arm | 0°–120° |
+| Wrist | 0°–120° |
+| Gripper | 0°–30° |
