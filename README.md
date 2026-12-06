@@ -79,3 +79,33 @@ ESP32-Robotic-Arm/
 ## 👨‍💻 Project
 
 Developed as a Robotics and Automation engineering project.
+
+## 🏗️ System Architecture
+
+```text
+**Flutter Mobile Application
+          |
+          | Wi-Fi (HTTP)
+          |
+         ESP32
+          |
+          | I2C
+          |
+       PCA9685
+          |
+          | PWM Signals
+          |
+    6 Servo Motors
+          |
+          v
+    Robotic Arm Movement
+```
+
+## 🔄 Working Principle
+
+1. User sends commands through the Flutter application.
+2. ESP32 receives commands through its Wi-Fi HTTP server.
+3. ESP32 processes the requested joint angles.
+4. PCA9685 generates PWM signals for the servo motors.
+5. Servo motors move the robotic arm accordingly.
+6. Saved poses can be replayed using the playback function.
