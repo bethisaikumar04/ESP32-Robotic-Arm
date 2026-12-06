@@ -109,3 +109,28 @@ Developed as a Robotics and Automation engineering project.
 4. PCA9685 generates PWM signals for the servo motors.
 5. Servo motors move the robotic arm accordingly.
 6. Saved poses can be replayed using the playback function.
+
+## 🔌 Hardware Connections
+
+| Component | Connection |
+|---|---|
+| ESP32 SDA | GPIO 21 |
+| ESP32 SCL | GPIO 22 |
+| PCA9685 VCC | 3.3V |
+| PCA9685 GND | Common GND |
+| Servo 1 | PCA9685 Channel 0 |
+| Servo 2 | PCA9685 Channel 1 |
+| Servo 3 | PCA9685 Channel 2 |
+| Servo 4 | PCA9685 Channel 3 |
+| Servo 5 | PCA9685 Channel 4 |
+| Servo 6 | PCA9685 Channel 5 |
+
+**Servo Configuration:**
+- Base: MG996R
+- Shoulder: MG996R
+- Elbow: MG996R
+- Arm: SG90
+- Wrist: SG90
+- Gripper: SG90
+
+**Note:** Servo power is supplied through an external 5V power supply. Ensure a common ground between ESP32, PCA9685 and the servo supply.
