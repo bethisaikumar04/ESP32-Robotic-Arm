@@ -1,2 +1,81 @@
-# ESP32-Robotic-Arm
-5-DOF Robotic Arm Controlled Using ESP32, PCA9685 Servo Driver and Flutter Mobile Application with Manual Control, Pose Recording and Playback.
+# 🤖 ESP32-Based 6-DOF Robotic Arm
+
+## 📌 Project Overview
+
+A 6-DOF robotic arm developed using ESP32, PCA9685 servo driver and a Flutter-based mobile application.
+
+The system supports wireless control, manual operation, position memory and playback of previously saved movements.
+
+## ⚙️ Hardware Components
+
+- ESP32 Development Board
+- PCA9685 16-Channel Servo Driver
+- 3 × MG996R Metal Gear Servo Motors
+- 3 × SG90 Servo Motors
+- 5 × Potentiometers
+- OLED Display (if integrated)
+
+## 💻 Software & Technologies
+
+- Arduino IDE
+- Flutter
+- Dart
+- C++
+- ESP32 Wi-Fi
+- HTTP Communication
+- GitHub
+
+## 🚀 Key Features
+
+1. **Mobile App Control** – Control the robotic arm using a Flutter application.
+2. **Manual Control** – Physical potentiometers control five servo joints.
+3. **Gripper Control** – Independently control the gripper.
+4. **Home Position** – Return all joints to predefined positions.
+5. **Position Memory** – Save up to 20 robotic arm poses.
+6. **Playback** – Replay saved movements sequentially.
+7. **Wireless Communication** – ESP32 creates its own Wi-Fi access point.
+
+## 📡 Communication
+
+- Wi-Fi Access Point: RobotArm
+- Communication Protocol: HTTP
+- ESP32 IP Address: 192.168.4.1
+- Servo Driver I2C Address: 0x40
+
+## 📂 Project Structure
+
+```text
+ESP32-Robotic-Arm/
+│
+├── ESP32_Firmware/
+│   └── robot_arm.ino
+│
+├── lib/
+├── android/
+├── assets/
+├── pubspec.yaml
+├── pubspec.lock
+│
+└── README.md
+```
+
+## 🔧 Development Status
+
+- [x] ESP32 firmware development
+- [x] Flutter application development
+- [x] Wi-Fi communication
+- [x] Servo control logic
+- [x] Pose recording and playback
+- [x] Physical robotic arm assembly
+- [x] Complete hardware testing
+
+## 🎯 Future Improvements
+
+- Real-time joint position monitoring
+- Improved motion control
+- Object detection integration
+- Autonomous pick-and-place operation
+
+## 👨‍💻 Project
+
+Developed as a Robotics and Automation engineering project.
