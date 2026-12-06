@@ -1,8 +1,8 @@
-# 🤖 ESP32-Based 6-DOF Robotic Arm
+# 🤖 ESP32-Based 5-DOF Robotic Arm with Gripper
 
 ## 📌 Project Overview
 
-A 6-DOF robotic arm developed using ESP32, PCA9685 servo driver and a Flutter-based mobile application.
+A 5-DOF robotic arm with an independently controlled gripper, developed using ESP32, PCA9685 servo driver and a Flutter-based mobile application.
 
 The system supports wireless control, manual operation, position memory and playback of previously saved movements.
 
@@ -13,7 +13,8 @@ The system supports wireless control, manual operation, position memory and play
 - 3 × MG996R Metal Gear Servo Motors
 - 3 × SG90 Servo Motors
 - 5 × Potentiometers
-- OLED Display (if integrated)
+- 5V 5A SMPS
+- Robotic Arm Frame
 
 ## 💻 Software & Technologies
 
@@ -27,10 +28,10 @@ The system supports wireless control, manual operation, position memory and play
 
 ## 🚀 Key Features
 
-1. **Mobile App Control** – Control the robotic arm using a Flutter application.
-2. **Manual Control** – Physical potentiometers control five servo joints.
-3. **Gripper Control** – Independently control the gripper.
-4. **Home Position** – Return all joints to predefined positions.
+1. **Mobile App Control** – Control all six servo actuators using a Flutter application.
+2. **Manual Control** – Five physical potentiometers control the five positioning axes.
+3. **Gripper Control** – Independently control gripper opening and closing.
+4. **Home Position** – Return all actuators to predefined positions.
 5. **Position Memory** – Save up to 20 robotic arm poses.
 6. **Playback** – Replay saved movements sequentially.
 7. **Wireless Communication** – ESP32 creates its own Wi-Fi access point.
@@ -48,7 +49,7 @@ The system supports wireless control, manual operation, position memory and play
 ESP32-Robotic-Arm/
 │
 ├── ESP32_Firmware/
-│   └── robot_arm.ino
+│   └── robot_arm_5DOF.ino
 │
 ├── lib/
 ├── android/
@@ -59,31 +60,10 @@ ESP32-Robotic-Arm/
 └── README.md
 ```
 
-## 🔧 Development Status
-
-- [x] ESP32 firmware development
-- [x] Flutter application development
-- [x] Wi-Fi communication
-- [x] Servo control logic
-- [x] Pose recording and playback
-- [x] Physical robotic arm assembly
-- [x] Complete hardware testing
-
-## 🎯 Future Improvements
-
-- Real-time joint position monitoring
-- Improved motion control
-- Object detection integration
-- Autonomous pick-and-place operation
-
-## 👨‍💻 Project
-
-Developed as a Robotics and Automation engineering project.
-
 ## 🏗️ System Architecture
 
 ```text
-**Flutter Mobile Application
+Flutter Mobile Application
           |
           | Wi-Fi (HTTP)
           |
@@ -95,7 +75,7 @@ Developed as a Robotics and Automation engineering project.
           |
           | PWM Signals
           |
-    6 Servo Motors
+    6 Servo Actuators
           |
           v
     Robotic Arm Movement
@@ -107,64 +87,62 @@ Developed as a Robotics and Automation engineering project.
 2. ESP32 receives commands through its Wi-Fi HTTP server.
 3. ESP32 processes the requested joint angles.
 4. PCA9685 generates PWM signals for the servo motors.
-5. Servo motors move the robotic arm accordingly.
-6. Saved poses can be replayed using the playback function.
+5. Five positioning axes control the robotic arm movement.
+6. The sixth servo independently operates the gripper.
+7. Saved poses can be replayed using the playback function.
 
 ## 🔌 Hardware Connections
 
-| Component | Connection |
+### ESP32 to PCA9685
+
+| ESP32 | PCA9685 |
 |---|---|
-| ESP32 SDA | GPIO 21 |
-| ESP32 SCL | GPIO 22 |
-| PCA9685 VCC | 3.3V |
-| PCA9685 GND | Common GND |
-| Servo 1 | PCA9685 Channel 0 |
-| Servo 2 | PCA9685 Channel 1 |
-| Servo 3 | PCA9685 Channel 2 |
-| Servo 4 | PCA9685 Channel 3 |
-| Servo 5 | PCA9685 Channel 4 |
-| Servo 6 | PCA9685 Channel 5 |
+| GPIO 21 | SDA |
+| GPIO 22 | SCL |
+| 3.3V | VCC |
+| GND | GND |
 
-**Servo Configuration:**
-- Base: MG996R
-- Shoulder: MG996R
-- Elbow: MG996R
-- Arm: SG90
-- Wrist: SG90
-- Gripper: SG90
+### Servo Connections
 
-**Note:** Servo power is supplied through an external 5V power supply. Ensure a common ground between ESP32, PCA9685 and the servo supply.
+| PCA9685 Channel | Servo | Function |
+|---|---|---|
+| 0 | MG996R | Base |
+| 1 | MG996R | Shoulder |
+| 2 | MG996R | Elbow |
+| 3 | SG90 | Arm |
+| 4 | SG90 | Wrist |
+| 5 | SG90 | Gripper |
 
 ### ⚡ Power Supply – SMPS
 
 **Power Supply Specifications:**
-- Type: Switched Mode Power Supply (SMPS)
+- Type: Switched Mode Power Supply
 - Input Voltage: 230V AC
 - Output Voltage: 5V DC
 - Output Current: 5A
 - Output Power: 25W
 
-**SMPS Terminal Connections:**
+**SMPS Connections:**
 
 | SMPS Terminal | Connection |
 |---|---|
 | L | AC Live |
 | N | AC Neutral |
-| Earth (⏚) | Protective Earth |
-| +V | PCA9685 V+ (Servo Power) |
-| -V | PCA9685 GND |
+| Earth | Protective Earth |
+| +V | PCA9685 Servo Power V+ |
+| -V | Common GND |
 
 **Power Distribution:**
-- SMPS supplies 5V power to the servo motors through PCA9685.
+- SMPS supplies external 5V power to the servo motors through PCA9685.
 - ESP32 is powered separately through USB.
-- ESP32 GND and SMPS negative (−V) must share a common ground through the PCA9685 GND connection.
+- ESP32, PCA9685 and SMPS negative share a common ground.
 
-**Safety:** AC input wiring must be properly insulated and enclosed. Disconnect mains power before making connections.
+**Safety:** Disconnect mains power before making connections. Keep AC terminals insulated and enclosed.
 
 ## 🎮 Operating Modes
 
 ### 1. App Mode
-- Control all six servo motors through the Flutter mobile application.
+- Control all six servo actuators through the Flutter mobile application.
 - Adjust joint angles using app sliders.
 - Send commands wirelessly through ESP32 Wi-Fi.
 
@@ -174,7 +152,7 @@ Developed as a Robotics and Automation engineering project.
 - Potentiometer filtering reduces unwanted movements.
 
 ### 3. Home Mode
-- Returns all six servos to predefined home angles.
+- Returns all six actuators to predefined home angles.
 
 ### 4. Position Memory & Playback
 - Save up to 20 different robotic arm poses.
@@ -191,3 +169,24 @@ Developed as a Robotics and Automation engineering project.
 | Arm | 0°–120° |
 | Wrist | 0°–120° |
 | Gripper | 0°–30° |
+
+## 🔧 Development Status
+
+- [x] ESP32 firmware development
+- [x] Flutter application development
+- [x] Wi-Fi communication
+- [x] Servo control logic
+- [x] Pose recording and playback
+- [x] Physical robotic arm assembly
+- [x] Hardware testing
+
+## 🎯 Future Improvements
+
+- Real-time joint position monitoring
+- Improved motion control
+- Object detection integration
+- Autonomous pick-and-place operation
+
+## 👨‍💻 Project
+
+Developed as a Robotics and Automation engineering project.
