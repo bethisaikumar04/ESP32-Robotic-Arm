@@ -134,3 +134,29 @@ Developed as a Robotics and Automation engineering project.
 - Gripper: SG90
 
 **Note:** Servo power is supplied through an external 5V power supply. Ensure a common ground between ESP32, PCA9685 and the servo supply.
+
+### ⚡ Power Supply – SMPS
+
+**Power Supply Specifications:**
+- Type: Switched Mode Power Supply (SMPS)
+- Input Voltage: 230V AC
+- Output Voltage: 5V DC
+- Output Current: 5A
+- Output Power: 25W
+
+**SMPS Terminal Connections:**
+
+| SMPS Terminal | Connection |
+|---|---|
+| L | AC Live |
+| N | AC Neutral |
+| Earth (⏚) | Protective Earth |
+| +V | PCA9685 V+ (Servo Power) |
+| -V | PCA9685 GND |
+
+**Power Distribution:**
+- SMPS supplies 5V power to the servo motors through PCA9685.
+- ESP32 is powered separately through USB.
+- ESP32 GND and SMPS negative (−V) must share a common ground through the PCA9685 GND connection.
+
+**Safety:** AC input wiring must be properly insulated and enclosed. Disconnect mains power before making connections.
