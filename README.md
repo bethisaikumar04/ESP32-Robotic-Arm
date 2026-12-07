@@ -1,37 +1,45 @@
 # 5-DOF Robotic Arm with Gripper
 
 ## Project Overview
-A 5-DOF robotic arm with an independently controlled gripper, powered by ESP32 and operated through two control methods: physical potentiometers and a Flutter mobile application.
 
-The five arm axes can be controlled manually using potentiometers or through the mobile app. The gripper is controlled independently through the Flutter application.
+A 5-DOF robotic arm with an independently controlled gripper, powered by an ESP32 and operated through physical potentiometers and a Flutter mobile application.
+
+The five positioning axes support manual potentiometer control and mobile app control. The gripper is independently operated through the Flutter application.
 
 ## Hardware Components
+
 - ESP32 Development Board
-- PCA9685 16-Channel Servo Driver
+- PCA9685 16-Channel PWM Servo Driver
 - 3 × MG996R Metal Gear Servos
 - 3 × SG90 Servo Motors
 - 5 × Potentiometers
 - External 5V 5A SMPS
-- Connecting wires and mechanical arm structure
+- 5-DOF Robotic Arm Structure
+- Connecting Wires
 
 ## Software and Technologies
+
 - Arduino IDE
+- ESP32 Development Board Package
 - Flutter
 - Dart
 - ESP32 Wi-Fi Web Server
-- PCA9685 Servo Control Library
+- I2C Communication
+- Adafruit PCA9685 Servo Driver Library
 
-## Features
-- Flutter mobile application control
-- Manual control using five physical potentiometers
-- Independent gripper control through the mobile app
-- Individual servo control
+## Project Features
+
+- Dual control system: potentiometers and Flutter application
+- Manual control of five positioning axes
+- Wireless control through ESP32 Wi-Fi
+- Independent gripper control through the mobile application
+- Individual servo movement control
 - Home position control
-- ESP32 Wi-Fi communication
+- Pose recording and sequential playback
 
 ## Servo Configuration
 
-| Channel | Function |
+| PCA9685 Channel | Function |
 |---|---|
 | 0 | Base |
 | 1 | Shoulder |
@@ -40,46 +48,29 @@ The five arm axes can be controlled manually using potentiometers or through the
 | 4 | Wrist |
 | 5 | Gripper |
 
-**Degrees of freedom:** 5 positioning axes + independently operated gripper.
+**Degrees of freedom:** Five positioning axes with one independently operated gripper.
 
 ## Control Methods
 
-### 1. Manual Control
-Five physical potentiometers provide manual control of the five positioning axes.
+### 1. Manual Potentiometer Control
 
-### 2. Mobile Application Control
-The Flutter application communicates with the ESP32 over Wi-Fi and controls the five arm axes and gripper.
+Five physical potentiometers are used to control the five positioning axes. Their analog signals are read by the ESP32, which processes the inputs and controls the corresponding servo movements.
+
+### 2. Flutter Mobile Application
+
+The Flutter application communicates with the ESP32 through Wi-Fi.
+
+The application supports:
+- Control of all five positioning axes
+- Independent gripper control
+- Home position operation
+- Pose recording and playback
 
 ## Power Supply
-An external 5V 5A SMPS supplies power to the servo motors through the PCA9685 servo power terminals. The ESP32 is powered separately through USB. All grounds are connected commonly.
 
-## Project Structure
+An external 5V 5A SMPS supplies power to the servo motors through the PCA9685 servo power terminals.
 
-```text
-ESP32-Robotic-Arm/
-├── ESP32_Firmware/
-├── Flutter_App/
-├── Documentation/
-├── Images/
-├── Videos/
-└── README.md
-```
-
-## Project Demonstrations
-
-### 1. Robotic Arm Hardware Demo
-[▶ Watch Working Arm Demo](Videos/Working%20arm.mp4)
-
-### 2. Flutter Mobile Application Demo
-[▶ Watch Flutter App Demo](Videos/flutter_app_demo.mp4)
-
-## Project Gallery
-
-### Robotic Arm
-![Robotic Arm](Images/Arm%20picture.jpg)
-
-### Project Cover
-![Project Cover](Images/github_social_1280x640.png)
+The ESP32 is powered separately through USB. The ESP32 ground and servo power supply ground are connected commonly.
 
 ## System Architecture
 
@@ -87,13 +78,66 @@ ESP32-Robotic-Arm/
 flowchart TD
     A[Flutter Mobile App] -->|Wi-Fi| B[ESP32]
     P[5 Physical Potentiometers] -->|Analog Inputs| B
-    B -->|I2C Communication| C[PCA9685 Servo Driver]
-    C --> D[5-DOF Robotic Arm]
-    C --> E[Gripper]
-    F[5V 5A SMPS] -->|Power Supply| C
+    B -->|I2C| C[PCA9685 Servo Driver]
+    C --> D[Base Servo]
+    C --> E[Shoulder Servo]
+    C --> F[Elbow Servo]
+    C --> G[Arm Servo]
+    C --> H[Wrist Servo]
+    C --> I[Gripper Servo]
+    J[5V 5A SMPS] -->|Servo Power| C
 ```
 
+## Project Structure
+
+```text
+ESP32-Robotic-Arm/
+├── ESP32_Firmware/
+│   └── robot_arm_5DOF.ino
+│
+├── Flutter_App/
+│   ├── android/
+│   ├── assets/
+│   ├── lib/
+│   ├── pubspec.yaml
+│   └── pubspec.lock
+│
+├── Documentation/
+│   ├── Hardware_Connections.md
+│   ├── Software_Setup.md
+│   ├── Working_Principle.md
+│   ├── Bill_of_Materials.md
+│   ├── App_Features.md
+│   ├── Testing_and_Validation.md
+│   └── Future_Scope.md
+│
+├── Images/
+├── Videos/
+└── README.md
+```
+
+## Project Demonstrations
+
+### Robotic Arm Hardware Demo
+
+[▶ Watch Working Arm Demo](Videos/Working%20arm.mp4)
+
+### Flutter Mobile Application Demo
+
+[▶ Watch Flutter App Demo](Videos/flutter_app_demo.mp4)
+
+## Project Gallery
+
+### Robotic Arm
+
+![Robotic Arm](Images/Arm%20picture.jpg)
+
+### Project Cover
+
+![Project Cover](Images/github_social_1280x640.png)
+
 ## Documentation
+
 - [Hardware Connections](Documentation/Hardware_Connections.md)
 - [Software Setup](Documentation/Software_Setup.md)
 - [Working Principle](Documentation/Working_Principle.md)
@@ -103,24 +147,28 @@ flowchart TD
 - [Limitations and Future Scope](Documentation/Future_Scope.md)
 
 ## Project Status
+
 - [x] ESP32 firmware
-- [x] Flutter application
+- [x] Flutter mobile application
 - [x] Manual potentiometer control
-- [x] Project images
-- [x] Demonstration videos
+- [x] Wireless servo control
+- [x] Project images and videos
 - [x] Hardware assembly and testing
 - [x] Technical documentation
 
 ## Future Improvements
-- Position memory and playback
-- Object detection and pick-and-place automation
+
+- AI-based object detection
+- Autonomous pick-and-place operation
 - Inverse kinematics
 - ROS 2 integration
-- AI-based object manipulation
+- Computer vision-based object tracking
+- Advanced robotic motion planning
 
 ---
 
 **Project:** 5-DOF Robotic Arm with Gripper  
 **Controller:** ESP32  
+**Servo Driver:** PCA9685  
 **Mobile Application:** Flutter  
-**Servo Driver:** PCA9685
+**Manual Control:** Five Physical Potentiometers
