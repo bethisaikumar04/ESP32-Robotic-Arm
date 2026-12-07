@@ -88,3 +88,13 @@ See the demonstration video in the `Videos/` folder.
 
 ### Project Cover
 ![Project Cover](Images/github_social_1280x640.png)
+
+## ⚙️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Flutter Mobile App] -->|Wi-Fi| B[ESP32]
+    B -->|I2C Communication| C[PCA9685 Servo Driver]
+    C --> D[5-DOF Robotic Arm]
+    C --> E[Gripper]
+    F[5V 5A SMPS] -->|Power Supply| C
