@@ -134,7 +134,7 @@ ESP32-Robotic-Arm/
 
 ### Project Cover
 
-![Project Cover](Images/github_social_1280x640.png)
+![Project Cover](Images/Arm_Cover.png)
 
 ## Documentation
 
