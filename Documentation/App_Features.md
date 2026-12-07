@@ -1,19 +1,36 @@
-# Flutter App Features
+# Flutter Application Features
 
-## Overview
-The Flutter application provides a mobile interface to control the 5-DOF robotic arm wirelessly.
+The Flutter mobile application provides wireless control and operation of the 5-DOF robotic arm with gripper through the ESP32 Wi-Fi access point.
 
-## Features
-- Connects to ESP32 through Wi-Fi
-- Controls all five arm movements
-- Independent gripper control
-- Sends servo angle commands
-- Provides an easy-to-use interface
+## 1. Wi-Fi Connectivity
+- Connects to the ESP32 access point.
+- Wi-Fi SSID: `RobotArm`
+- ESP32 IP address: `192.168.4.1`
 
-## Communication
-The app communicates with the ESP32 using Wi-Fi HTTP requests.
+## 2. App Control Mode
+- Controls Base, Shoulder, Elbow, Arm and Wrist.
+- Controls the Gripper independently.
+- Uses sliders to adjust servo positions.
 
-## Future Improvements
-- Save and replay movement sequences
-- Add preset positions
-- Add real-time robot status monitoring
+## 3. Manual Control Mode
+- Five physical potentiometers control the five arm joints.
+- The app keeps the gripper slider available.
+- Allows manual joint control while retaining app-based gripper operation.
+
+## 4. Home Position
+- Moves the robotic arm to its predefined home position.
+
+## 5. Position Memory
+- Reads the current arm pose.
+- Saves positions for later playback.
+- Provides an option to clear saved positions.
+
+## 6. Playback
+- Replays the saved arm positions in sequence.
+
+## 7. Servo Control
+- Five arm joints: 0–120°.
+- Gripper: 0–30°.
+
+## Conclusion
+The application provides wireless joint control, manual/app mode selection, gripper operation, home positioning and saved-pose playback.
