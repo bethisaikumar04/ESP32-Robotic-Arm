@@ -38,6 +38,7 @@ The first five joints have an operating range of 0–120°, while the gripper ha
 ## 4. Position Memory and Playback
 
 The system provides app controls for reading the current pose, saving positions and playing back recorded movements. These features allow the arm to reproduce a sequence of saved positions.
+
 Saved poses are stored temporarily in ESP32 RAM and are cleared when the ESP32 restarts or loses power.
 
 ## 5. Power Supply
