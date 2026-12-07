@@ -37,7 +37,7 @@ class _RobotControllerPageState extends State<RobotControllerPage> {
   final List<String> servoNames = [
     'Base',
     'Shoulder',
-    'Eldow',
+    'Elbow',
     'Arm',
     'Wrist',
     'Gripper',
