@@ -30,12 +30,14 @@ The five positioning axes support manual potentiometer control and mobile app co
 ## Project Features
 
 - Dual control system: potentiometers and Flutter application
+- Mode selection between Manual and App control
 - Manual control of five positioning axes
 - Wireless control through ESP32 Wi-Fi
 - Independent gripper control through the mobile application
 - Individual servo movement control
 - Home position control
 - Pose recording and sequential playback
+- Recorded poses are temporarily stored in ESP32 RAM and are cleared when the ESP32 restarts or loses power.
 
 ## Servo Configuration
 
@@ -153,8 +155,8 @@ ESP32-Robotic-Arm/
 - [x] Manual potentiometer control
 - [x] Wireless servo control
 - [x] Project images and videos
-- [x] Hardware assembly and testing
 - [x] Technical documentation
+- [x] Hardware assembly and testing
 
 ## Future Improvements
 
