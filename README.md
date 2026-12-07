@@ -93,7 +93,7 @@ flowchart TD
 ```text
 ESP32-Robotic-Arm/
 ├── ESP32_Firmware/
-│   └── robot_arm_5DOF.ino
+│   └── robot_arm.ino
 │
 ├── Flutter_App/
 │   ├── android/
