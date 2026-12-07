@@ -27,6 +27,7 @@ The Flutter mobile application provides wireless control and operation of the 5-
 
 ## 6. Playback
 - Replays the saved arm positions in sequence.
+- Saved poses are stored temporarily in ESP32 RAM and are cleared when the ESP32 restarts or loses power.
 
 ## 7. Servo Control
 - Five arm joints: 0–120°.
