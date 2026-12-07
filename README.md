@@ -72,3 +72,11 @@ See the demonstration video in the `Videos/` folder.
 **Project:** 5-DOF Robotic Arm with Gripper  
 **Controller:** ESP32  
 **Mobile Application:** Flutter
+
+## 🎥 Project Demonstrations
+
+### 1. Robotic Arm Hardware Demo
+[▶ Watch Working Arm Demo](Videos/Working%20arm.mp4)
+
+### 2. Flutter Mobile Application Demo
+[▶ Watch Flutter App Demo](Videos/flutter_app_demo.mp4)
