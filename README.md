@@ -80,3 +80,11 @@ See the demonstration video in the `Videos/` folder.
 
 ### 2. Flutter Mobile Application Demo
 [▶ Watch Flutter App Demo](Videos/flutter_app_demo.mp4)
+
+## 📸 Project Gallery
+
+### Robotic Arm
+![Robotic Arm](Images/Arm%20picture.jpg)
+
+### Project Cover
+![Project Cover](Images/github_social_1280x640.png)
